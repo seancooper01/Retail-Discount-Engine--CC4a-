@@ -34,5 +34,32 @@ for (let product of products) {
 // console.table(products, ["name","category","price","discountedPrice","inventory"]);
 
 //Step 4 
+let customerType = ['student', 'senior', 'regular'];
+
+
+for (let type of customerType) {
+    let extraDiscount = 0
+
+    if (type === 'student') {
+    extraDiscount = 0.05; // 5% off
+} else if (type === 'senior') {
+    extraDiscount = 0.07; //7% off
+} else {extraDiscount = 0; // no discount
+}}
+
+//check 
+/*
+let sampleTotal = 100
+let finalTotal = sampleTotal * (1 - extraDiscount);
+    console.log(
+        `Customer Type: ${type}
+        Original Total: ${sampleTotal}
+        Final Total after Discounts: ${finalTotal.toFixed(2)}
+        `
+    );
+}; 
+*/ 
+
+//Step 5
 
 // Code goes here
