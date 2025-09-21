@@ -61,7 +61,7 @@ let finalTotal = sampleTotal * (1 - extraDiscount);
     );
 }; 
 */ 
-// console.table(products,['name', 'inventory', 'price','discountedPrice'])
+
 
 //Step 5
 for (let i = 0; i < 3; i++) {
@@ -103,4 +103,14 @@ console.log(`
     Extra Disc: ${percent}% 
     Final: $${finalTotal.toFixed(2)}`
     );
+
+
+    
 }
+// Step 6 
+let sampleProduct = products[0];
+console.log("Logging key/value pairs:"); 
+
+for (let key in sampleProduct) {
+    console.log(key + ": " + sampleProduct[key]); 
+}; 
