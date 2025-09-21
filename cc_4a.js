@@ -29,15 +29,17 @@ for (let product of products) {
     }
     product.discountedPrice = product.price * (1-discount).toFixed(2); //store discounted price 
 }; 
+
+//check 
 // console.log (products); 
 
 // console.table(products, ["name","category","price","discountedPrice","inventory"]);
 
 //Step 4 
-let customerType = ['student', 'senior', 'regular'];
+let customerTypes = ['student', 'senior', 'regular'];
 
 
-for (let type of customerType) {
+for (let type of customerTypes) {
     let extraDiscount = 0
 
     if (type === 'student') {
@@ -45,7 +47,7 @@ for (let type of customerType) {
 } else if (type === 'senior') {
     extraDiscount = 0.07; //7% off
 } else {extraDiscount = 0; // no discount
-}}
+}}; 
 
 //check 
 /*
@@ -59,7 +61,46 @@ let finalTotal = sampleTotal * (1 - extraDiscount);
     );
 }; 
 */ 
+// console.table(products,['name', 'inventory', 'price','discountedPrice'])
 
 //Step 5
+for (let i = 0; i < 3; i++) {
+    let subTotal = 0; 
+    let customerType = customerTypes[i] || 'regular'; 
+    let extraDiscount = 0; 
 
-// Code goes here
+    if (customerType === 'student') {
+        extraDiscount = 0.05;
+    }   else if (customerType === 'senior') {
+        extraDiscount = 0.07;
+    } else {
+        extraDiscount = 0;
+}
+
+for (let product of products) {
+    let unitPrice;
+
+  if (product.discountedPrice) {
+    unitPrice = product.discountedPrice;
+  } else {
+    unitprice = product.price;
+}
+
+    if (product.inventory > 0) {
+        subTotal += unitPrice;
+        product.inventory = product.inventory -1; 
+    } else {
+        console.log(`Out of stock: ${product.name}`); 
+    }
+}
+
+let finalTotal = subTotal - (subTotal * extraDiscount);
+
+const percent = Math.round(extraDiscount*100); 
+console.log(`
+    Customer: ${i +1} (${customerType}) 
+    Subtotal: $${subTotal.toFixed(2)} 
+    Extra Disc: ${percent}% 
+    Final: $${finalTotal.toFixed(2)}`
+    );
+}
