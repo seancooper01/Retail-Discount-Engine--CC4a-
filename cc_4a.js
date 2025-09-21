@@ -9,7 +9,7 @@ let products = [
     {name: 'Pet Toys', category: 'Toys', price: 10, inventory: 500},
 ]; 
 
-//Step 3
+//Step 3- adding discounts to categories 
 for (let product of products) {
     let discount = 0 
 
@@ -27,11 +27,14 @@ for (let product of products) {
         default: 
             discount = 0; 
     }
-    product.discountedPrice = product.price * (1-discount).toFixed(2); //store discounted price 
+    product.discountedPrice = (product.price * (1-discount)); //store discounted price 
 }; 
 
-//check 
-// console.log (products); 
+//show before inventory 
+console.log ("Starting Inventory:");
+    for (let product of products) {
+        console.log(product.name + " Inventory: " + product.inventory);
+    }
 
 // console.table(products, ["name","category","price","discountedPrice","inventory"]);
 
@@ -63,7 +66,7 @@ let finalTotal = sampleTotal * (1 - extraDiscount);
 */ 
 
 
-//Step 5
+//Step 5- customer checkout simulation 
 for (let i = 0; i < 3; i++) {
     let subTotal = 0; 
     let customerType = customerTypes[i] || 'regular'; 
@@ -83,7 +86,7 @@ for (let product of products) {
   if (product.discountedPrice) {
     unitPrice = product.discountedPrice;
   } else {
-    unitprice = product.price;
+    unitPrice = product.price;
 }
 
     if (product.inventory > 0) {
@@ -96,10 +99,10 @@ for (let product of products) {
 
 let finalTotal = subTotal - (subTotal * extraDiscount);
 
-const percent = Math.round(extraDiscount*100); 
+const percent = Math.round(extraDiscount*100); // cleaning up the percentage 
 console.log(`
     Customer: ${i +1} (${customerType}) 
-    Subtotal: $${subTotal.toFixed(2)} 
+    Subtotal: $${subTotal} 
     Extra Disc: ${percent}% 
     Final: $${finalTotal.toFixed(2)}`
     );
@@ -107,10 +110,25 @@ console.log(`
 
     
 }
-// Step 6 
+// Step 6 - showing products with discounts applied 
 let sampleProduct = products[0];
-console.log("Logging key/value pairs:"); 
+console.log(`
+    Key/value pairs:`); 
 
 for (let key in sampleProduct) {
     console.log(key + ": " + sampleProduct[key]); 
+}; 
+
+//Step 7- showing updated inventory 
+console.log(
+` 
+    Product Info:
+`)
+
+for (let product of products) {
+    console.log("----" + product.name + "----"); 
+
+    for (let [key, value] of Object.entries(product)) {
+        console.log(key + ": " + value);
+    }
 }; 
